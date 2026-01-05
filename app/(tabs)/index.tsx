@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import {
   Image,
@@ -40,29 +40,85 @@ export default function HomeScreen() {
           <Text style={styles.balanceLabel}>Total Balance</Text>
           <Text style={styles.balanceAmount}>Rp.12.450.000</Text>
         </View>
-
         <View
           style={{
-            width: 50, // container cukup besar
-            height: 50,
-            backgroundColor: "white",
-            borderRadius: 10, // setengah dari width/height untuk bulat
-            alignItems: "center",
-            justifyContent: "center",
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-around",
           }}
         >
-          <TouchableOpacity
+          <View
             style={{
-              width: 30, // tombol di dalam container
-              height: 30,
-              borderRadius: 7,
+              width: 60, // container cukup besar
+              height: 60,
+              backgroundColor: "white",
+              borderRadius: 10, // setengah dari width/height untuk bulat
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: "#c4bfbfff",
+              padding: 10,
+              display: "flex",
             }}
           >
-            <Text style={{ fontSize: 20, color: "white" }}>📤</Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                borderRadius: 10,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#edeef8ff",
+                padding: 7,
+              }}
+            >
+              <MaterialIcons name="send" size={24} color="#224299ff" />{" "}
+            </TouchableOpacity>{" "}
+          </View>
+          <View
+            style={{
+              width: 60, // container cukup besar
+              height: 60,
+              backgroundColor: "white",
+              borderRadius: 10, // setengah dari width/height untuk bulat
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 10,
+              display: "flex",
+            }}
+          >
+            <TouchableOpacity
+              style={{
+                borderRadius: 10,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#edeef8ff",
+                padding: 7,
+              }}
+            >
+              <MaterialIcons name="send" size={24} color="#224299ff" />{" "}
+            </TouchableOpacity>{" "}
+          </View>
+          <View
+            style={{
+              width: 60, // container cukup besar
+              height: 60,
+              backgroundColor: "white",
+              borderRadius: 10, // setengah dari width/height untuk bulat
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 10,
+              display: "flex",
+            }}
+          >
+            <TouchableOpacity
+              style={{
+                borderRadius: 10,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#edeef8ff",
+                padding: 7,
+              }}
+            >
+              <MaterialIcons name="send" size={24} color="#224299ff" />{" "}
+            </TouchableOpacity>{" "}
+          </View>
         </View>
       </ScrollView>
       <View style={styles.navBottom}>
