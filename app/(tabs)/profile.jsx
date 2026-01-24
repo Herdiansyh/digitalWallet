@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Image,
   SafeAreaView,
@@ -11,12 +11,27 @@ import {
   View,
 } from "react-native";
 import LogoutAlert from "../../src/components/LogoutAlert";
+import { getMe } from "../../src/services/authServices";
 
 export default function Profile() {
   const [faceId, setFaceId] = useState(true);
   const router = useRouter();
   const [showLogoutAlert, setShowLogoutAlert] = useState(false);
+  const [user, setUser] = useState(null);
 
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const data = await getMe();
+        setUser(data);
+        console.log("User berhasil diambil:", data);
+      } catch (error) {
+        console.log("Gagal ambil user", error.response?.data);
+      }
+    };
+
+    fetchUser();
+  }, []);
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
@@ -51,44 +66,12 @@ export default function Profile() {
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.name}>Alex Johnson</Text>
-          <Text style={styles.username}>@alexj_wallet</Text>
-
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>⭐ Gold Member</Text>
-          </View>
-        </View>
-
-        {/* Stats */}
-        <View style={styles.statsRow}>
-          <View style={styles.statCard}>
-            <Text style={styles.statValue}>1,250</Text>
-            <Text style={styles.statLabel}>Points</Text>
-          </View>
-          <View style={styles.statCard}>
-            <Text style={styles.statValue}>5</Text>
-            <Text style={styles.statLabel}>Vouchers</Text>
-          </View>
-        </View>
-
-        {/* QR Card */}
-        <View style={styles.qrCard}>
-          <View>
-            <Text style={styles.qrTitle}>My QR Code</Text>
-            <Text style={styles.qrSubtitle}>Show code to receive money</Text>
-          </View>
-          <TouchableOpacity style={styles.qrButton}>
-            <Text style={styles.qrButtonText}>Show QR</Text>
-          </TouchableOpacity>
+          <Text style={styles.name}>{user ? user.name : "loading..."}</Text>
         </View>
 
         {/* Wallet & Payment */}
         <Text style={styles.sectionTitle}>Wallet & Payment</Text>
         <View style={styles.listCard}>
-          <ListItem
-            title="Bank Accounts & Cards"
-            subtitle="Manage linked methods"
-          />
           <Divider />
           <ListItem title="Transaction History" subtitle="View past payments" />
           <Divider />

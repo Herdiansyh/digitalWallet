@@ -10,8 +10,7 @@ import {
   View,
 } from "react-native";
 import CustomAlert from "../../src/components/CustomAlert";
-import { fakeLogin } from "../../src/fake/fakeAuth";
-
+import { login } from "../../src/services/authServices";
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,7 +39,7 @@ export default function LoginScreen() {
     }
 
     try {
-      const result = await fakeLogin({ email, password });
+      const result = await login({ email, password });
 
       if (!result.success) {
         setAlertData({
@@ -54,7 +53,7 @@ export default function LoginScreen() {
 
       setAlertData({
         title: "Berhasil",
-        message: `Selamat datang, ${result.user.fullName}`,
+        message: `Selamat datang, ${result.user.name}`,
         type: "success",
       });
       setAlertVisible(true);

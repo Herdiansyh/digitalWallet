@@ -1,5 +1,6 @@
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
 import {
   Image,
   ScrollView,
@@ -9,8 +10,25 @@ import {
   View,
 } from "react-native";
 import BottomNav from "../../src/components/BottomNav";
+import { getMe } from "../../src/services/authServices";
 
 export default function HomeScreen() {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const data = await getMe();
+        setUser(data);
+        console.log("User berhasil diambil:", data);
+      } catch (error) {
+        console.log("Gagal ambil user", error.response?.data);
+      }
+    };
+
+    fetchUser();
+  }, []);
+  console.log(user);
   const router = useRouter();
   return (
     <View style={{ flex: 1 }}>
@@ -26,7 +44,7 @@ export default function HomeScreen() {
             </TouchableOpacity>
             <View>
               <Text style={styles.welcome}>Welcome back</Text>
-              <Text style={styles.name}>Alex</Text>
+              <Text style={styles.name}>{user ? user.name : "Loading..."}</Text>
             </View>
           </View>
 

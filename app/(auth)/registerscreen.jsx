@@ -1,6 +1,8 @@
+import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
+  Image,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -10,8 +12,7 @@ import {
   View,
 } from "react-native";
 import CustomAlert from "../../src/components/CustomAlert";
-import { fakeRegister } from "../../src/fake/fakeAuth";
-
+import { register } from "../../src/services/authServices";
 export default function RegisterScreen() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -31,9 +32,9 @@ export default function RegisterScreen() {
   });
 
   const router = useRouter();
-
+  const [photo, setPhoto] = useState(null);
   const handleRegister = async () => {
-    if (!fullName || !email || !password || !confirmPassword) {
+    if (!fullName || !email || !phoneNumber || !password || !confirmPassword) {
       setAlertData({
         title: "Oops",
         message: "Semua field wajib diisi",
@@ -46,17 +47,17 @@ export default function RegisterScreen() {
     if (password !== confirmPassword) {
       setAlertData({
         title: "Oops",
-        message: "Password tidak sama",
+        message: "Password dan konfirmasi tidak sama",
         type: "error",
       });
       setAlertVisible(true);
       return;
     }
 
-    if (!agreeToTerms) {
+    if (!photo) {
       setAlertData({
         title: "Oops",
-        message: "Anda harus menyetujui Syarat & Ketentuan",
+        message: "Foto profil wajib diisi",
         type: "error",
       });
       setAlertVisible(true);
@@ -64,38 +65,72 @@ export default function RegisterScreen() {
     }
 
     try {
-      const result = await fakeRegister({
-        fullName,
-        email,
-        phoneNumber,
-        password,
+      const formData = new FormData();
+
+      // HARUS SESUAI BACKEND
+      formData.append("name", fullName);
+      formData.append("email", email);
+      formData.append("nomor", phoneNumber);
+      formData.append("password", password);
+
+      formData.append("photo_path", {
+        uri: photo.uri,
+        name: "profile.jpg",
+        type: "image/jpeg",
       });
 
-      if (!result.success) {
+      const result = await register(formData);
+
+      if (!result?.status) {
         setAlertData({
           title: "Gagal",
-          message: result.message,
+          message: result?.message || "Registrasi gagal",
           type: "error",
         });
         setAlertVisible(true);
         return;
       }
 
-      // sukses register
       setAlertData({
         title: "Berhasil",
-        message: "Akun berhasil dibuat",
+        message: "Registrasi berhasil, silakan login",
         type: "success",
       });
       setAlertVisible(true);
     } catch (error) {
+      console.log("REGISTER ERROR:", error?.response?.data || error);
+
       setAlertData({
         title: "Error",
         message: "Terjadi kesalahan saat mendaftar",
         type: "error",
       });
       setAlertVisible(true);
-      console.log(error);
+    }
+  };
+
+  const pickImage = async () => {
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+    if (!permission.granted) {
+      setAlertData({
+        title: "Izin ditolak",
+        message: "Aplikasi perlu izin akses galeri",
+        type: "error",
+      });
+      setAlertVisible(true);
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.7,
+    });
+
+    if (!result.canceled) {
+      setPhoto(result.assets[0]);
     }
   };
 
@@ -119,6 +154,22 @@ export default function RegisterScreen() {
 
         {/* Form Card */}
         <View style={styles.formCard}>
+          {/* Photo Upload */}
+          <View style={styles.inputWrapper}>
+            <Text style={styles.label}>Foto Profil</Text>
+
+            <TouchableOpacity style={styles.photoUpload} onPress={pickImage}>
+              {photo ? (
+                <Image
+                  source={{ uri: photo.uri }}
+                  style={styles.photoPreview}
+                />
+              ) : (
+                <Text style={styles.photoPlaceholder}>📷 Pilih Foto</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+
           {/* Full Name */}
           <View style={styles.inputWrapper}>
             <Text style={styles.label}>Nama Lengkap</Text>
@@ -330,6 +381,27 @@ const styles = StyleSheet.create({
     color: "#111827",
     marginBottom: 8,
   },
+  photoUpload: {
+    height: 120,
+    borderRadius: 12,
+    backgroundColor: "#F3F4F6",
+    borderWidth: 2,
+    borderColor: "#E5E7EB",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  photoPreview: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 12,
+  },
+
+  photoPlaceholder: {
+    color: "#6B7280",
+    fontSize: 14,
+  },
+
   subtitle: {
     fontSize: 14,
     color: "#6B7280",
