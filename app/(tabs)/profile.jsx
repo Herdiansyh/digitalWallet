@@ -1,7 +1,6 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-  Image,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -12,6 +11,7 @@ import {
 } from "react-native";
 import LogoutAlert from "../../src/components/LogoutAlert";
 import { getMe } from "../../src/services/authServices";
+import BottomNav from "../components/BottomNav";
 
 export default function Profile() {
   const [faceId, setFaceId] = useState(true);
@@ -56,42 +56,37 @@ export default function Profile() {
       >
         {/* Avatar */}
         <View style={styles.profileSection}>
-          <View style={styles.avatarWrapper}>
-            <Image
-              source={{ uri: "https://i.pravatar.cc/300" }}
-              style={styles.avatar}
-            />
-            <TouchableOpacity style={styles.editBadge}>
-              <Text style={styles.editIcon}>✎</Text>
-            </TouchableOpacity>
-          </View>
-
-          <Text style={styles.name}>{user ? user.name : "loading..."}</Text>
+         
+          <Text style={styles.name}>{user ? user.name : "Loading..."}</Text>
+          <Text style={styles.email}>{user ? user.email : "loading"}</Text>
         </View>
 
-        {/* Wallet & Payment */}
-        <Text style={styles.sectionTitle}>Wallet & Payment</Text>
+        {/* Account Settings */}
+        <Text style={styles.sectionTitle}>Account Settings</Text>
         <View style={styles.listCard}>
           <Divider />
-          <ListItem title="Transaction History" subtitle="View past payments" />
-          <Divider />
           <ListItem
-            title="Scheduled Payments"
-            subtitle="Recurring bills & transfers"
+            title="Edit Profile"
+            subtitle="Update your information"
+            onPress={() => router.push("/(tabs)/edit-profile")}
           />
+          <Divider />
+          <ListItem title="Change Password" subtitle="Update your password"  onPress={()=> router.push("/(tabs)/edit-password")}/>
+          <Divider />
+          <ListItem title="Privacy & Security" />
         </View>
 
-        {/* General */}
-        <Text style={styles.sectionTitle}>General</Text>
+        {/* Preferences */}
+        <Text style={styles.sectionTitle}>Preferences</Text>
         <View style={styles.listCard}>
           <View style={styles.listRow}>
             <Text style={styles.listTitle}>Face ID Login</Text>
             <Switch value={faceId} onValueChange={setFaceId} />
           </View>
           <Divider />
-          <ListItem title="Privacy & Security" />
-          <Divider />
           <ListItem title="Help & Support" />
+          <Divider />
+          <ListItem title="About" subtitle="App version and info" />
         </View>
 
         {/* Logout */}
@@ -102,8 +97,12 @@ export default function Profile() {
           <Text style={styles.logoutText}>Log Out</Text>
         </TouchableOpacity>
 
-        <Text style={styles.version}>DompetDigital v2.4.0</Text>
+        <Text style={styles.version}>DompetDigital v1.0.0</Text>
       </ScrollView>
+      
+      {/* Bottom Navigation */}
+      <BottomNav />
+      
       <LogoutAlert
         visible={showLogoutAlert}
         onCancel={() => setShowLogoutAlert(false)}
@@ -117,8 +116,8 @@ export default function Profile() {
 }
 
 /* ===== Helper Components ===== */
-const ListItem = ({ title, subtitle }) => (
-  <TouchableOpacity style={styles.listRow}>
+const ListItem = ({ title, subtitle, onPress }) => (
+  <TouchableOpacity style={styles.listRow} onPress={onPress}>
     <View>
       <Text style={styles.listTitle}>{title}</Text>
       {subtitle && <Text style={styles.listSubtitle}>{subtitle}</Text>}
@@ -164,7 +163,7 @@ const styles = StyleSheet.create({
 
   content: {
     padding: 20,
-    paddingBottom: 40,
+    paddingBottom: 120, // Extra space for bottom nav
   },
 
   profileSection: {

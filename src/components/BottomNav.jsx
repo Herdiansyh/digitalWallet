@@ -1,41 +1,55 @@
+import { usePathname, useRouter } from "expo-router";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 
 export default function BottomNav() {
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const navItems = [
+    {
+      name: "Home",
+      icon: "home",
+      route: "/",
+      active: pathname === "/",
+    },
+    {
+      name: "Transactions",
+      icon: "receipt-long",
+      route: "/transactions",
+      active: pathname === "/transactions",
+    },
+    {
+      name: "Budget",
+      icon: "pie-chart",
+      route: "/budget",
+      active: pathname === "/budget",
+    },
+    {
+      name: "Profile",
+      icon: "person",
+      route: "/profile",
+      active: pathname === "/profile",
+    },
+  ];
+
   return (
     <View style={styles.navContainer}>
       <View style={styles.navWrapper}>
-        {/* Home */}
-        <TouchableOpacity style={styles.navItem}>
-          <MaterialIcons name="home" size={28} color="#94A3B8" />
-        </TouchableOpacity>
-
-        {/* Receipt / Transactions */}
-        <TouchableOpacity style={styles.navItem}>
-          <MaterialIcons name="receipt-long" size={28} color="#2563EB" />
-          <View style={styles.dot} />
-        </TouchableOpacity>
-
-        {/* Center QR Button */}
-        <View style={styles.centerButtonWrapper}>
-          <TouchableOpacity style={styles.centerButton}>
-            <MaterialIcons name="qr-code-scanner" size={32} color="#fff" />
+        {navItems.map((item) => (
+          <TouchableOpacity
+            key={item.name}
+            style={styles.navItem}
+            onPress={() => router.push(item.route)}
+          >
+            <MaterialIcons
+              name={item.icon}
+              size={28}
+              color={item.active ? "#2563EB" : "#94A3B8"}
+            />
+            {item.active && <View style={styles.dot} />}
           </TouchableOpacity>
-        </View>
-
-        {/* Wallet */}
-        <TouchableOpacity style={styles.navItem}>
-          <MaterialIcons
-            name="account-balance-wallet"
-            size={28}
-            color="#94A3B8"
-          />
-        </TouchableOpacity>
-
-        {/* Profile */}
-        <TouchableOpacity style={styles.navItem}>
-          <MaterialIcons name="person" size={28} color="#94A3B8" />
-        </TouchableOpacity>
+        ))}
       </View>
     </View>
   );
@@ -50,43 +64,26 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.95)",
     borderTopWidth: 1,
     borderTopColor: "#E5E7EB",
-    display: "flex",
-    gap: 10,
+    paddingBottom: 8,
+    paddingTop: 12,
   },
   navWrapper: {
     flexDirection: "row",
-    justifyContent: "space-evenly",
+    justifyContent: "space-around",
     alignItems: "center",
-    height: 80,
+    paddingHorizontal: 20,
   },
   navItem: {
     alignItems: "center",
     justifyContent: "center",
+    flex: 1,
+    paddingVertical: 4,
   },
   dot: {
     width: 6,
     height: 6,
     borderRadius: 3,
     backgroundColor: "#2563EB",
-    marginTop: 2,
-  },
-  centerButtonWrapper: {
-    position: "relative",
-    top: -20,
-  },
-  centerButton: {
-    width: 64,
-    height: 64,
-    borderRadius: 20,
-    backgroundColor: "#2563EB",
-    justifyContent: "center",
-    alignItems: "center",
-    shadowColor: "#2563EB",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 5,
-    borderWidth: 4,
-    borderColor: "#fff",
+    marginTop: 4,
   },
 });

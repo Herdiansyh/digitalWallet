@@ -1,8 +1,6 @@
-import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  Image,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -16,7 +14,6 @@ import { register } from "../../src/services/authServices";
 export default function RegisterScreen() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -32,9 +29,8 @@ export default function RegisterScreen() {
   });
 
   const router = useRouter();
-  const [photo, setPhoto] = useState(null);
   const handleRegister = async () => {
-    if (!fullName || !email || !phoneNumber || !password || !confirmPassword) {
+    if (!fullName || !email || !password || !confirmPassword) {
       setAlertData({
         title: "Oops",
         message: "Semua field wajib diisi",
@@ -54,32 +50,15 @@ export default function RegisterScreen() {
       return;
     }
 
-    if (!photo) {
-      setAlertData({
-        title: "Oops",
-        message: "Foto profil wajib diisi",
-        type: "error",
-      });
-      setAlertVisible(true);
-      return;
-    }
-
     try {
-      const formData = new FormData();
+      const userData = {
+        name: fullName,
+        email: email,
+        password: password,
+        password_confirmation: confirmPassword,
+      };
 
-      // HARUS SESUAI BACKEND
-      formData.append("name", fullName);
-      formData.append("email", email);
-      formData.append("nomor", phoneNumber);
-      formData.append("password", password);
-
-      formData.append("photo_path", {
-        uri: photo.uri,
-        name: "profile.jpg",
-        type: "image/jpeg",
-      });
-
-      const result = await register(formData);
+      const result = await register(userData);
 
       if (!result?.status) {
         setAlertData({
@@ -109,31 +88,6 @@ export default function RegisterScreen() {
     }
   };
 
-  const pickImage = async () => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-
-    if (!permission.granted) {
-      setAlertData({
-        title: "Izin ditolak",
-        message: "Aplikasi perlu izin akses galeri",
-        type: "error",
-      });
-      setAlertVisible(true);
-      return;
-    }
-
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.7,
-    });
-
-    if (!result.canceled) {
-      setPhoto(result.assets[0]);
-    }
-  };
-
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
@@ -154,22 +108,6 @@ export default function RegisterScreen() {
 
         {/* Form Card */}
         <View style={styles.formCard}>
-          {/* Photo Upload */}
-          <View style={styles.inputWrapper}>
-            <Text style={styles.label}>Foto Profil</Text>
-
-            <TouchableOpacity style={styles.photoUpload} onPress={pickImage}>
-              {photo ? (
-                <Image
-                  source={{ uri: photo.uri }}
-                  style={styles.photoPreview}
-                />
-              ) : (
-                <Text style={styles.photoPlaceholder}>📷 Pilih Foto</Text>
-              )}
-            </TouchableOpacity>
-          </View>
-
           {/* Full Name */}
           <View style={styles.inputWrapper}>
             <Text style={styles.label}>Nama Lengkap</Text>
@@ -211,29 +149,6 @@ export default function RegisterScreen() {
                 keyboardType="email-address"
                 autoCapitalize="none"
                 onFocus={() => setFocusedInput("email")}
-                onBlur={() => setFocusedInput(null)}
-              />
-            </View>
-          </View>
-
-          {/* Phone Number */}
-          <View style={styles.inputWrapper}>
-            <Text style={styles.label}>Nomor Telepon</Text>
-            <View
-              style={[
-                styles.inputContainer,
-                focusedInput === "phone" && styles.inputContainerFocused,
-              ]}
-            >
-              <Text style={styles.inputIcon}>📱</Text>
-              <TextInput
-                placeholder="08xxxxxxxxxx"
-                placeholderTextColor="#9CA3AF"
-                style={styles.input}
-                value={phoneNumber}
-                onChangeText={setPhoneNumber}
-                keyboardType="phone-pad"
-                onFocus={() => setFocusedInput("phone")}
                 onBlur={() => setFocusedInput(null)}
               />
             </View>

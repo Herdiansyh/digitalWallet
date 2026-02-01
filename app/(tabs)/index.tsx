@@ -9,8 +9,8 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import BottomNav from "../../src/components/BottomNav";
 import { getMe } from "../../src/services/authServices";
+import BottomNav from "../components/BottomNav";
 
 export default function HomeScreen() {
   const [user, setUser] = useState(null);
@@ -58,86 +58,82 @@ export default function HomeScreen() {
           <Text style={styles.balanceLabel}>Total Balance</Text>
           <Text style={styles.balanceAmount}>Rp.12.450.000</Text>
         </View>
-        <View
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-around",
-          }}
-        >
-          <View
-            style={{
-              width: 60, // container cukup besar
-              height: 60,
-              backgroundColor: "white",
-              borderRadius: 10, // setengah dari width/height untuk bulat
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 10,
-              display: "flex",
-            }}
-          >
-            <TouchableOpacity
-              style={{
-                borderRadius: 10,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#edeef8ff",
-                padding: 7,
-              }}
-            >
-              <MaterialIcons name="send" size={24} color="#224299ff" />{" "}
-            </TouchableOpacity>{" "}
-          </View>
-          <View
-            style={{
-              width: 60, // container cukup besar
-              height: 60,
-              backgroundColor: "white",
-              borderRadius: 10, // setengah dari width/height untuk bulat
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 10,
-              display: "flex",
-            }}
-          >
-            <TouchableOpacity
-              style={{
-                borderRadius: 10,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#edeef8ff",
-                padding: 7,
-              }}
-            >
-              <MaterialIcons name="send" size={24} color="#224299ff" />{" "}
-            </TouchableOpacity>{" "}
-          </View>
-          <View
-            style={{
-              width: 60, // container cukup besar
-              height: 60,
-              backgroundColor: "white",
-              borderRadius: 10, // setengah dari width/height untuk bulat
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 10,
-              display: "flex",
-            }}
-          >
-            <TouchableOpacity
-              style={{
-                borderRadius: 10,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#edeef8ff",
-                padding: 7,
-              }}
-            >
-              <MaterialIcons name="send" size={24} color="#224299ff" />{" "}
-            </TouchableOpacity>{" "}
-          </View>
+        {/* Quick Actions */}
+        <View style={styles.quickActions}>
+          <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/transactions")}>
+            <View style={styles.actionIcon}>
+              <MaterialIcons name="add" size={24} color="#224299ff" />
+            </View>
+            <Text style={styles.actionText}>Add</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/transactions")}>
+            <View style={styles.actionIcon}>
+              <MaterialIcons name="swap-horiz" size={24} color="#224299ff" />
+            </View>
+            <Text style={styles.actionText}>Transfer</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/transactions")}>
+            <View style={styles.actionIcon}>
+              <MaterialIcons name="receipt" size={24} color="#224299ff" />
+            </View>
+            <Text style={styles.actionText}>History</Text>
+          </TouchableOpacity>
         </View>
+
+        {/* Main Features */}
+        <Text style={styles.sectionTitle}>Features</Text>
+        <View style={styles.featuresGrid}>
+          {/* Transactions */}
+          <TouchableOpacity style={styles.featureCard} onPress={() => router.push("/transactions")}>
+            <View style={styles.featureIcon}>
+              <MaterialIcons name="account-balance-wallet" size={28} color="#1E3A8A" />
+            </View>
+            <Text style={styles.featureTitle}>Transactions</Text>
+            <Text style={styles.featureSubtitle}>Manage income & expenses</Text>
+          </TouchableOpacity>
+
+          {/* Budget */}
+          <TouchableOpacity style={styles.featureCard} onPress={() => router.push("/budget")}>
+            <View style={styles.featureIcon}>
+              <MaterialIcons name="pie-chart" size={28} color="#1E3A8A" />
+            </View>
+            <Text style={styles.featureTitle}>Budget</Text>
+            <Text style={styles.featureSubtitle}>Track spending limits</Text>
+          </TouchableOpacity>
+
+          {/* Savings Goals */}
+          <TouchableOpacity style={styles.featureCard} onPress={() => console.log("Savings - Coming soon")}>
+            <View style={styles.featureIcon}>
+              <MaterialIcons name="savings" size={28} color="#1E3A8A" />
+            </View>
+            <Text style={styles.featureTitle}>Savings</Text>
+            <Text style={styles.featureSubtitle}>Achieve financial goals</Text>
+          </TouchableOpacity>
+
+          {/* Reports */}
+          <TouchableOpacity style={styles.featureCard} onPress={() => console.log("Reports - Coming soon")}>
+            <View style={styles.featureIcon}>
+              <MaterialIcons name="bar-chart" size={28} color="#1E3A8A" />
+            </View>
+            <Text style={styles.featureTitle}>Reports</Text>
+            <Text style={styles.featureSubtitle}>View financial insights</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Shopping List */}
+        <Text style={styles.sectionTitle}>Shopping</Text>
+        <TouchableOpacity style={styles.shoppingCard} onPress={() => console.log("Shopping - Coming soon")}>
+          <View style={styles.shoppingIcon}>
+            <MaterialIcons name="shopping-cart" size={28} color="#059669" />
+          </View>
+          <View style={styles.shoppingContent}>
+            <Text style={styles.shoppingTitle}>Shopping List</Text>
+            <Text style={styles.shoppingSubtitle}>Plan your purchases</Text>
+          </View>
+          <MaterialIcons name="chevron-right" size={20} color="#9CA3AF" />
+        </TouchableOpacity>
       </ScrollView>
       <View style={styles.navBottom}>
         <BottomNav />
@@ -298,5 +294,123 @@ const styles = StyleSheet.create({
 
   transAmount: {
     fontWeight: "700",
+  },
+
+  // Quick Actions
+  quickActions: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 24,
+  },
+
+  actionBtn: {
+    alignItems: "center",
+    flex: 1,
+  },
+
+  actionIcon: {
+    backgroundColor: "#EDEEF8",
+    width: 56,
+    height: 56,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 8,
+  },
+
+  actionText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#374151",
+  },
+
+  // Section Title
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#1F2937",
+    marginBottom: 16,
+  },
+
+  // Features Grid
+  featuresGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    marginBottom: 24,
+  },
+
+  featureCard: {
+    backgroundColor: "#FFFFFF",
+    width: "48%",
+    padding: 16,
+    borderRadius: 16,
+    alignItems: "center",
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+  },
+
+  featureIcon: {
+    backgroundColor: "#EFF6FF",
+    width: 56,
+    height: 56,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 12,
+  },
+
+  featureTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: "#1F2937",
+    marginBottom: 4,
+    textAlign: "center",
+  },
+
+  featureSubtitle: {
+    fontSize: 11,
+    color: "#6B7280",
+    textAlign: "center",
+    lineHeight: 14,
+  },
+
+  // Shopping Card
+  shoppingCard: {
+    backgroundColor: "#FFFFFF",
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 16,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    marginBottom: 100, // Extra space for bottom nav
+  },
+
+  shoppingIcon: {
+    backgroundColor: "#ECFDF5",
+    width: 56,
+    height: 56,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 16,
+  },
+
+  shoppingContent: {
+    flex: 1,
+  },
+
+  shoppingTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#1F2937",
+    marginBottom: 4,
+  },
+
+  shoppingSubtitle: {
+    fontSize: 13,
+    color: "#6B7280",
   },
 });
